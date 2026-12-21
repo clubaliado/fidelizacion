@@ -26,12 +26,13 @@
 
       banco: {
         mostrarSoloAlPagar: true,            // <-- Oculta datos hasta pulsar pagar
-        nombre: "Banco Pichincha",           // <-- Nombre de tu banco
-        tipo: "Cuenta de Ahorros",           // <-- Ahorros o Corriente
-        numero: "2200000000",                // <-- Tu número de cuenta
-        titular: "Tu Nombre o Empresa",      // <-- Nombre del titular
-        cedulaRuc: "0900000000001",          // <-- Tu Cédula o RUC
-        deuna: "0991234567"                  // <-- Tu número de celular de Deuna
+        nombre: "Banco Pichincha",
+        tipo: "Cuenta de Ahorros",
+        numero: "5422512000",
+        titular: "Club Aliado",
+        correo: "handmadelovebyele@gmail.com",
+        cedulaRuc: "0922683552",
+        deuna: "7701950404"
       },
 
       linksPago: {
@@ -417,13 +418,16 @@
         return;
       }
 
-      caja.innerHTML = `
-        <div><strong>Banco:</strong> ${b.nombre}</div>
-        <div><strong>Cuenta:</strong> ${b.tipo} · ${b.numero}</div>
-        <div><strong>Titular:</strong> ${b.titular}</div>
-        <div><strong>RUC/CI:</strong> ${b.cedulaRuc}</div>
-        <div><strong>Deuna:</strong> ${b.deuna}</div>
-      `;
+      const filas = [
+        `<div><strong>Banco:</strong> ${b.nombre}</div>`,
+        `<div><strong>Cuenta:</strong> ${b.tipo} · ${b.numero}</div>`,
+        `<div><strong>Titular:</strong> ${b.titular}</div>`,
+        b.correo ? `<div><strong>Correo:</strong> ${b.correo}</div>` : "",
+        b.cedulaRuc ? `<div><strong>RUC/CI:</strong> ${b.cedulaRuc}</div>` : "",
+        b.deuna ? `<div><strong>Deuna:</strong> ${b.deuna}</div>` : ""
+      ].filter(Boolean).join("");
+
+      caja.innerHTML = filas;
       caja.hidden = false;
       btnCopiar.hidden = false;
       btnVer.textContent = "Ocultar datos";
@@ -436,7 +440,15 @@
 
     function copiarDatosBancarios() {
       const b = CONFIG.banco;
-      const texto = `Banco: ${b.nombre}\nCuenta: ${b.tipo} ${b.numero}\nTitular: ${b.titular}\nRUC/CI: ${b.cedulaRuc}\nDeuna: ${b.deuna}`;
+      const lineas = [
+        `Banco: ${b.nombre}`,
+        `Cuenta: ${b.tipo} ${b.numero}`,
+        `Titular: ${b.titular}`,
+        b.correo ? `Correo: ${b.correo}` : "",
+        b.cedulaRuc ? `RUC/CI: ${b.cedulaRuc}` : "",
+        b.deuna ? `Deuna: ${b.deuna}` : ""
+      ].filter(Boolean);
+      const texto = lineas.join("\n");
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(texto).then(() => {
