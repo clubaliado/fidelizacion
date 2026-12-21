@@ -25,6 +25,7 @@
       demoUrl: "index.html?comercio=COM01",  // <-- Link de tu tarjeta demo
 
       banco: {
+        mostrarSoloAlPagar: true,            // <-- Oculta datos hasta pulsar pagar
         nombre: "Banco Pichincha",           // <-- Nombre de tu banco
         tipo: "Cuenta de Ahorros",           // <-- Ahorros o Corriente
         numero: "2200000000",                // <-- Tu número de cuenta
@@ -48,10 +49,10 @@
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-sm">★</div>
-        <span class="font-extrabold text-base tracking-tight text-slate-900">Club Aliado</span>
+        <span id="nav-marca" class="font-extrabold text-base tracking-tight text-slate-900">Club Aliado</span>
       </div>
       <div class="flex items-center gap-2">
-        <a id="nav-demo" href="index.html?comercio=COM01" target="_blank"
+        <a id="nav-demo" href="index.html?comercio=COM01" target="_blank" rel="noopener noreferrer"
           class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
           Ver Demo ↗
         </a>
@@ -78,7 +79,7 @@
       <a href="#planes" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-lg transition">
         Elegir mi Plan y Activar
       </a>
-      <a id="hero-demo" href="index.html?comercio=COM01" target="_blank"
+      <a id="hero-demo" href="index.html?comercio=COM01" target="_blank" rel="noopener noreferrer"
         class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-sm transition">
         Ver Tarjeta de Prueba ↗
       </a>
@@ -133,7 +134,7 @@
           <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> Regalo de cumpleaños y racha</li>
         </ul>
 
-        <button onclick="abrirModalPago('EMPRENDEDOR', 'Plan Emprendedor', '$19 / mes')"
+        <button type="button" onclick="abrirModalPago('EMPRENDEDOR', 'Plan Emprendedor', '$19 / mes')"
           class="mt-6 w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
           Contratar Plan Mensual
         </button>
@@ -159,7 +160,7 @@
           <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Soporte prioritario por WhatsApp</li>
         </ul>
 
-        <button onclick="abrirModalPago('ANUAL', 'Plan Anual Anticipado', '$190 / año')"
+        <button type="button" onclick="abrirModalPago('ANUAL', 'Plan Anual Anticipado', '$190 / año')"
           class="mt-6 w-full py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm transition">
           Elegir Plan Anual
         </button>
@@ -182,7 +183,7 @@
           <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> Acompañamiento en campañas</li>
         </ul>
 
-        <button onclick="abrirModalPago('MULTISEDE', 'Plan Multisede', '$39 / mes')"
+        <button type="button" onclick="abrirModalPago('MULTISEDE', 'Plan Multisede', '$39 / mes')"
           class="mt-6 w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
           Contratar Plan Multisede
         </button>
@@ -216,16 +217,17 @@
   </section>
 
   <!-- Footer -->
-  <footer class="py-6 text-center text-xs text-slate-500">
+  <footer id="footer-marca" class="py-6 text-center text-xs text-slate-500">
     © 2026 Club Aliado · Sistema de Fidelización Digital
   </footer>
 
   <!-- ========================================================= -->
   <!-- MODAL DE OPCIONES DE PAGO (3 FORMAS)                      -->
   <!-- ========================================================= -->
-  <div id="modal-pago" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-pago" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 relative">
-      <button onclick="cerrarModalPago()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+      <button type="button" onclick="cerrarModalPago()" aria-label="Cerrar"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
 
       <div>
         <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Activación de servicio</p>
@@ -247,11 +249,21 @@
         </div>
       </a>
 
-      <!-- Opción 2: Transferencia / Deuna -->
-      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-        <p class="font-bold text-sm text-slate-900">🏦 Transferencia Bancaria o Deuna</p>
-        <div id="datos-bancarios" class="text-xs text-slate-600 space-y-1 font-mono bg-white p-3 rounded-xl border border-slate-200"></div>
-        <button onclick="copiarDatosBancarios()" class="w-full py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+      <!-- Opción 2: Transferencia / Deuna (revelado al pagar) -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-bold text-sm text-slate-900">🏦 Transferencia Bancaria o Deuna</p>
+          <button type="button" id="btn-ver-datos-pago" onclick="revelarDatosBancarios()"
+            class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            Ver datos para pagar
+          </button>
+        </div>
+
+        <div id="datos-bancarios" hidden
+          class="text-xs text-slate-600 space-y-1 font-mono bg-white p-3 rounded-xl border border-slate-200"></div>
+
+        <button type="button" id="btn-copiar-datos" hidden onclick="copiarDatosBancarios()"
+          class="w-full py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
           📋 Copiar datos de transferencia
         </button>
       </div>
@@ -265,33 +277,40 @@
   </div>
 
   <script>
+    document.getElementById("nav-marca").textContent = CONFIG.marca;
+    document.getElementById("footer-marca").textContent = `© 2026 ${CONFIG.marca} · Sistema de Fidelización Digital`;
     document.getElementById("nav-demo").href = CONFIG.demoUrl;
     document.getElementById("hero-demo").href = CONFIG.demoUrl;
 
     let planSeleccionado = { key: "", titulo: "", precio: "" };
+
+    function ocultarDatosBancarios() {
+      const caja = document.getElementById("datos-bancarios");
+      const btnCopiar = document.getElementById("btn-copiar-datos");
+      const btnVer = document.getElementById("btn-ver-datos-pago");
+
+      caja.innerHTML = "";
+      caja.hidden = true;
+      btnCopiar.hidden = true;
+      btnVer.textContent = "Ver datos para pagar";
+    }
 
     function abrirModalPago(key, titulo, precio) {
       planSeleccionado = { key, titulo, precio };
       document.getElementById("modal-plan-titulo").textContent = titulo;
       document.getElementById("modal-plan-precio").textContent = precio;
 
-      const linkTarjeta = CONFIG.linksPago[key] || "";
+      const linkTarjeta = (CONFIG.linksPago[key] || "").trim();
       const btnTarjeta = document.getElementById("btn-link-tarjeta");
       if (linkTarjeta) {
         btnTarjeta.href = linkTarjeta;
         btnTarjeta.classList.remove("hidden");
       } else {
+        btnTarjeta.href = "#";
         btnTarjeta.classList.add("hidden");
       }
 
-      const b = CONFIG.banco;
-      document.getElementById("datos-bancarios").innerHTML = `
-        <div><strong>Banco:</strong> ${b.nombre}</div>
-        <div><strong>Cuenta:</strong> ${b.tipo} · ${b.numero}</div>
-        <div><strong>Titular:</strong> ${b.titular}</div>
-        <div><strong>RUC/CI:</strong> ${b.cedulaRuc}</div>
-        <div><strong>Deuna:</strong> ${b.deuna}</div>
-      `;
+      ocultarDatosBancarios();
 
       const msg = `¡Hola! Quiero contratar el ${titulo} (${precio}) para mi negocio. Te envío mis datos / comprobante para activar la tarjeta.`;
       document.getElementById("btn-whatsapp-pago").href = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(msg)}`;
@@ -299,16 +318,44 @@
       document.getElementById("modal-pago").classList.remove("hidden");
     }
 
+    function revelarDatosBancarios() {
+      const b = CONFIG.banco;
+      if (!b || b.mostrarSoloAlPagar === false) return;
+
+      const caja = document.getElementById("datos-bancarios");
+      const btnCopiar = document.getElementById("btn-copiar-datos");
+      const btnVer = document.getElementById("btn-ver-datos-pago");
+
+      caja.innerHTML = `
+        <div><strong>Banco:</strong> ${b.nombre}</div>
+        <div><strong>Cuenta:</strong> ${b.tipo} · ${b.numero}</div>
+        <div><strong>Titular:</strong> ${b.titular}</div>
+        <div><strong>RUC/CI:</strong> ${b.cedulaRuc}</div>
+        <div><strong>Deuna:</strong> ${b.deuna}</div>
+      `;
+      caja.hidden = false;
+      btnCopiar.hidden = false;
+      btnVer.textContent = "Ocultar datos";
+    }
+
     function cerrarModalPago() {
+      ocultarDatosBancarios();
       document.getElementById("modal-pago").classList.add("hidden");
     }
 
     function copiarDatosBancarios() {
       const b = CONFIG.banco;
       const texto = `Banco: ${b.nombre}\nCuenta: ${b.tipo} ${b.numero}\nTitular: ${b.titular}\nRUC/CI: ${b.cedulaRuc}\nDeuna: ${b.deuna}`;
-      navigator.clipboard.writeText(texto).then(() => {
-        alert("Datos bancarios copiados. Envía el comprobante por WhatsApp para activar tu tarjeta.");
-      });
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => {
+          alert("Datos bancarios copiados. Envía el comprobante por WhatsApp para activar tu tarjeta.");
+        }).catch(() => {
+          prompt("Copia estos datos de transferencia:", texto);
+        });
+      } else {
+        prompt("Copia estos datos de transferencia:", texto);
+      }
     }
   </script>
 </body>
